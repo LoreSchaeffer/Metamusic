@@ -6,18 +6,19 @@
 
     <groupId>it.lycoris.metamusic</groupId>
     <artifactId>Metamusic</artifactId>
-    <version>1.1.0</version>
+    <version>2.0.0-SNAPSHOT</version>
     <packaging>jar</packaging>
 
     <name>Metamusic API</name>
-    <description>A robust, Java client for aggregating music metadata from various providers (MusicBrainz, iTunes).</description>
+    <description>A robust Java client for aggregating music metadata from various providers (MusicBrainz, iTunes, Deezer).</description>
     <url>https://github.com/LoreSchaeffer/Metamusic</url>
 
     <properties>
-        <maven.compiler.source>25</maven.compiler.source>
-        <maven.compiler.target>25</maven.compiler.target>
+        <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <jackson.version>3.1.8</jackson.version>
+        <junit.version>6.0.3</junit.version>
     </properties>
 
     <licenses>
@@ -32,7 +33,7 @@
         <developer>
             <id>LoreSchaeffer</id>
             <name>Lorenzo Magni</name>
-            <email>lorenzo@multicore.netwrok</email>
+            <email>lorenzo@multicore.network</email>
         </developer>
     </developers>
 
@@ -46,7 +47,14 @@
         <dependency>
             <groupId>tools.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
-            <version>3.1.0</version>
+            <version>${jackson.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 
@@ -57,12 +65,17 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
                 <configuration>
-                    <source>${maven.compiler.source}</source>
-                    <target>${maven.compiler.target}</target>
+                    <release>${maven.compiler.release}</release>
                     <compilerArgs>
                         <arg>-parameters</arg>
                     </compilerArgs>
                 </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.6</version>
             </plugin>
 
             <plugin>
@@ -91,9 +104,6 @@
                         </goals>
                     </execution>
                 </executions>
-                <configuration>
-                    <doclint>none</doclint>
-                </configuration>
             </plugin>
         </plugins>
     </build>

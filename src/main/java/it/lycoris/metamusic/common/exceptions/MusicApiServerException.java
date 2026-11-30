@@ -1,20 +1,11 @@
 package it.lycoris.metamusic.common.exceptions;
 
+import java.time.Duration;
+
 /**
  * Exception thrown when a music API returns a 5xx server error HTTP status code.
- * <p>
- * This exception encapsulates the specific HTTP status code and the raw response body
- * to aid in debugging and error handling.
  */
-public class MusicApiServerException extends MusicApiException {
-    /**
-     * The HTTP status code returned by the API.
-     */
-    private final int statusCode;
-    /**
-     * The raw response body returned by the API.
-     */
-    private final String responseBody;
+public class MusicApiServerException extends MusicApiHttpException {
 
     /**
      * Constructs a new {@code MusicApiServerException} with the supplied details.
@@ -24,26 +15,18 @@ public class MusicApiServerException extends MusicApiException {
      * @param responseBody The raw response body from the server.
      */
     public MusicApiServerException(String message, int statusCode, String responseBody) {
-        super(message + " (HTTP " + statusCode + ")");
-        this.statusCode = statusCode;
-        this.responseBody = responseBody;
+        super(message, statusCode, responseBody);
     }
 
     /**
-     * Retrieves the HTTP status code.
+     * Constructs a new {@code MusicApiServerException} with an optional {@code Retry-After} duration.
      *
-     * @return The HTTP status code.
+     * @param message      The detail message.
+     * @param statusCode   The HTTP status code (e.g., 500, 502, 503).
+     * @param responseBody The raw response body from the server.
+     * @param retryAfter   Optional duration from the {@code Retry-After} header, or {@code null}.
      */
-    public int getStatusCode() {
-        return statusCode;
-    }
-
-    /**
-     * Retrieves the raw response body.
-     *
-     * @return The response body string.
-     */
-    public String getResponseBody() {
-        return responseBody;
+    public MusicApiServerException(String message, int statusCode, String responseBody, Duration retryAfter) {
+        super(message, statusCode, responseBody, retryAfter);
     }
 }

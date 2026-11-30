@@ -14,8 +14,8 @@ import java.util.List;
  * @param primaryTypeId    The MBID representing the primary type of the release group.
  * @param title            The title of the release group.
  * @param primaryType      The primary type of the release group (e.g., "Album", "Single").
- * @param secondaryTypes   A list of secondary types for the release group (e.g., "Compilation", "Live").
- * @param secondaryTypeIds A list of MBIDs representing the secondary types.
+ * @param secondaryTypes   An unmodifiable list of secondary types for the release group (e.g., "Compilation", "Live").
+ * @param secondaryTypeIds An unmodifiable list of MBIDs representing the secondary types.
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record ReleaseGroup(
@@ -32,4 +32,11 @@ public record ReleaseGroup(
         @JsonProperty("secondary-type-ids")
         List<String> secondaryTypeIds
 ) {
+    /**
+     * Compact constructor ensuring list components are never {@code null} and are unmodifiable.
+     */
+    public ReleaseGroup {
+        secondaryTypes = secondaryTypes == null ? List.of() : List.copyOf(secondaryTypes);
+        secondaryTypeIds = secondaryTypeIds == null ? List.of() : List.copyOf(secondaryTypeIds);
+    }
 }

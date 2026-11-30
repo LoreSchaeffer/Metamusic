@@ -14,10 +14,10 @@ import java.util.List;
  * @param title            The title of the recording.
  * @param length           The duration of the recording in milliseconds.
  * @param video            True if this recording is flagged as a video.
- * @param artistCredit     A list of {@link ArtistCredit} objects detailing the artists credited for this recording.
+ * @param artistCredit     An unmodifiable list of {@link ArtistCredit} objects detailing the artists credited for this recording.
  * @param firstReleaseDate The date when this recording was first released.
- * @param releases         A list of {@link Release} objects this recording appears on.
- * @param isrcs            A list of International Standard Recording Codes (ISRCs) associated with this recording.
+ * @param releases         An unmodifiable list of {@link Release} objects this recording appears on.
+ * @param isrcs            An unmodifiable list of International Standard Recording Codes (ISRCs) associated with this recording.
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record Result(
@@ -35,4 +35,12 @@ public record Result(
         List<Release> releases,
         List<String> isrcs
 ) {
+    /**
+     * Compact constructor ensuring list components are never {@code null} and are unmodifiable.
+     */
+    public Result {
+        artistCredit = artistCredit == null ? List.of() : List.copyOf(artistCredit);
+        releases = releases == null ? List.of() : List.copyOf(releases);
+        isrcs = isrcs == null ? List.of() : List.copyOf(isrcs);
+    }
 }

@@ -15,6 +15,6 @@ public record Track(
         String id,
         String number,
         String title,
-        Integer length
+        Long length
 ) {
 }

@@ -2,6 +2,9 @@ package it.lycoris.metamusic.itunes.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+import java.util.Optional;
+import java.util.regex.Pattern;
+
 /**
  * Represents an individual track (song) within an iTunes Search API response.
  *
@@ -55,4 +58,23 @@ public record ITunesTrack(
         Long trackTimeMillis,
         String primaryGenreName
 ) {
+    private static final Pattern ARTWORK_SIZE_SEGMENT = Pattern.compile("\\d+x\\d+(?=bb\\.)");
+
+    /**
+     * Derives a square artwork URL at the requested pixel resolution (e.g., 600 or 1000)
+     * from {@link #artworkUrl100()}, if available.
+     *
+     * @param size Target width and height in pixels. Must be strictly positive.
+     * @return An {@link Optional} containing the resized artwork URL, or empty if no base artwork URL exists.
+     * @throws IllegalArgumentException if {@code size} is not strictly positive.
+     */
+    public Optional<String> artworkUrl(int size) {
+        if (size <= 0) throw new IllegalArgumentException("Artwork size must be strictly positive");
+
+        String base = artworkUrl100 != null ? artworkUrl100 : (artworkUrl60 != null ? artworkUrl60 : artworkUrl30);
+        if (base == null || base.isBlank()) return Optional.empty();
+
+        String target = size + "x" + size;
+        return Optional.of(ARTWORK_SIZE_SEGMENT.matcher(base).replaceFirst(target));
+    }
 }
